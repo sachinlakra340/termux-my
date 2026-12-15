@@ -68,6 +68,13 @@
                     android:choiceMode="singleChoice"
                     android:longClickable="true" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/open_x11_button"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/action_open_x11" />
+
                 <LinearLayout
                     style="?android:attr/buttonBarStyle"
                     android:layout_width="match_parent"

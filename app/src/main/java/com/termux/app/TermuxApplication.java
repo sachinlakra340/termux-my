@@ -1,9 +1,9 @@
 package com.termux.app;
 
-import android.app.Application;
 import android.content.Context;
 
 import com.termux.BuildConfig;
+import com.termux.x11.LorieApp;
 import com.termux.shared.errors.Error;
 import com.termux.shared.logger.Logger;
 import com.termux.shared.termux.TermuxBootstrap;
@@ -17,7 +17,8 @@ import com.termux.shared.termux.shell.am.TermuxAmSocketServer;
 import com.termux.shared.termux.shell.TermuxShellManager;
 import com.termux.shared.termux.theme.TermuxThemeUtils;
 
-public class TermuxApplication extends Application {
+// Extends LorieApp (an Application subclass) so the embedded Termux:X11 code can reach its prefs/notification state.
+public class TermuxApplication extends LorieApp {
 
     private static final String LOG_TAG = "TermuxApplication";
 

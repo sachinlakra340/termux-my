@@ -38,6 +38,7 @@ android {
 
         implementation project(":terminal-view")
         implementation project(":termux-shared")
+        implementation project(":lorie") // Embedded Termux:X11
     }
 
     defaultConfig {
@@ -124,7 +125,7 @@ android {
 
     packagingOptions {
         jniLibs {
-            useLegacyPackaging true
+            useLegacyPackaging false // Termux:X11 loader dlopen()s libXlorie.so directly from the APK (uncompressed, aligned)
         }
     }
 

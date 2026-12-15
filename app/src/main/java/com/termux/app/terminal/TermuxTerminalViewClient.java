@@ -484,6 +484,9 @@ public class TermuxTerminalViewClient extends TermuxTerminalViewClientBase {
                             case TermuxPropertyConstants.ACTION_SHORTCUT_RENAME_SESSION:
                                 mTermuxTerminalSessionActivityClient.renameSession(mActivity.getCurrentSession());
                                 return true;
+                            case TermuxPropertyConstants.ACTION_SHORTCUT_OPEN_X11:
+                                com.termux.app.x11.TermuxX11Launcher.openX11Window(mActivity);
+                                return true;
                         }
                     }
                 }

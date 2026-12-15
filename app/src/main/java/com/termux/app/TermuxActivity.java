@@ -583,6 +583,11 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     }
 
     private void setToggleKeyboardView() {
+        findViewById(R.id.open_x11_button).setOnClickListener(v -> {
+            com.termux.app.x11.TermuxX11Launcher.openX11Window(this);
+            getDrawer().closeDrawers();
+        });
+
         findViewById(R.id.toggle_keyboard_button).setOnClickListener(v -> {
             mTermuxTerminalViewClient.onToggleSoftKeyboardRequest();
             getDrawer().closeDrawers();

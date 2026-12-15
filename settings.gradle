@@ -1,1 +1,3 @@
 include ':app', ':termux-shared', ':terminal-emulator', ':terminal-view'
+// Embedded Termux:X11
+include ':shell-loader:stub', ':shell-loader', ':lorie'

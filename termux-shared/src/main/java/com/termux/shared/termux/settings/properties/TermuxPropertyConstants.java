@@ -280,10 +280,14 @@ public final class TermuxPropertyConstants {
     /** Defines the key for rename session shortcut */
     public static final String KEY_SHORTCUT_RENAME_SESSION =  "shortcut.rename-session"; // Default: "shortcut.rename-session"
 
+    /** Defines the key for open X11 window shortcut (embedded Termux:X11) */
+    public static final String KEY_SHORTCUT_OPEN_X11 =  "shortcut.open-x11"; // Default: "shortcut.open-x11"
+
     public static final int ACTION_SHORTCUT_CREATE_SESSION = 1;
     public static final int ACTION_SHORTCUT_NEXT_SESSION = 2;
     public static final int ACTION_SHORTCUT_PREVIOUS_SESSION = 3;
     public static final int ACTION_SHORTCUT_RENAME_SESSION = 4;
+    public static final int ACTION_SHORTCUT_OPEN_X11 = 5;
 
     /** Defines the bidirectional map for session shortcut values and their internal actions */
     public static final ImmutableBiMap<String, Integer> MAP_SESSION_SHORTCUTS =
@@ -292,6 +296,7 @@ public final class TermuxPropertyConstants {
             .put(KEY_SHORTCUT_NEXT_SESSION, ACTION_SHORTCUT_NEXT_SESSION)
             .put(KEY_SHORTCUT_PREVIOUS_SESSION, ACTION_SHORTCUT_PREVIOUS_SESSION)
             .put(KEY_SHORTCUT_RENAME_SESSION, ACTION_SHORTCUT_RENAME_SESSION)
+            .put(KEY_SHORTCUT_OPEN_X11, ACTION_SHORTCUT_OPEN_X11)
             .build();
 
 
@@ -422,6 +427,7 @@ public final class TermuxPropertyConstants {
         KEY_SHORTCUT_NEXT_SESSION,
         KEY_SHORTCUT_PREVIOUS_SESSION,
         KEY_SHORTCUT_RENAME_SESSION,
+        KEY_SHORTCUT_OPEN_X11,
 
         /* String */
         KEY_BACK_KEY_BEHAVIOUR,

@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Clone repository
         uses: actions/checkout@v6
+        with:
+          submodules: recursive # Termux:X11 native sources
 
       - name: Setup java 17
         uses: actions/setup-java@v5
@@ -131,3 +133,14 @@ jobs:
           path: |
             ${{ env.APK_DIR_PATH }}/${{ env.APK_BASENAME_PREFIX }}_sha256sums
             ${{ env.APK_DIR_PATH }}/output-metadata.json
+
+      - name: Build termux-x11 companion package
+        if: matrix.package_variant == 'apt-android-7'
+        run: ./gradlew :shell-loader:buildCompanionPackage
+
+      - name: Attach termux-x11 companion package
+        if: matrix.package_variant == 'apt-android-7'
+        uses: actions/upload-artifact@v6
+        with:
+          name: termux-x11-companion-package
+          path: shell-loader/build/outputs/companion/*

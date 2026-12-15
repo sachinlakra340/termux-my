@@ -19,6 +19,8 @@ jobs:
       - name: Clone repository
         uses: actions/checkout@v6
         with:
+          submodules: recursive # Termux:X11 native sources
+        with:
           ref: ${{ env.GITHUB_REF }}
 
       - name: Build and attach APKs to release
