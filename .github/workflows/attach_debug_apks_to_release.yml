@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package_variant: [ apt-android-7, apt-android-5 ]
+        package_variant: [ apt-android-7 ]
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -20,7 +20,6 @@ jobs:
         uses: actions/checkout@v6
         with:
           submodules: recursive # Termux:X11 native sources
-        with:
           ref: ${{ env.GITHUB_REF }}
 
       - name: Build and attach APKs to release

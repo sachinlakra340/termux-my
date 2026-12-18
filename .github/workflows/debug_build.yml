@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package_variant: [ apt-android-7, apt-android-5 ]
+        package_variant: [ apt-android-7 ]
 
     steps:
       - name: Clone repository
@@ -135,11 +135,9 @@ jobs:
             ${{ env.APK_DIR_PATH }}/output-metadata.json
 
       - name: Build termux-x11 companion package
-        if: matrix.package_variant == 'apt-android-7'
         run: ./gradlew :shell-loader:buildCompanionPackage
 
       - name: Attach termux-x11 companion package
-        if: matrix.package_variant == 'apt-android-7'
         uses: actions/upload-artifact@v6
         with:
           name: termux-x11-companion-package
