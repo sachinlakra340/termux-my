@@ -182,7 +182,7 @@ public class LorieApp extends Application {
             }
             case MainActivity.ACTION_STOP:
                 if (activity != null)
-                    activity.finishAffinity();
+                    activity.finish(); // not finishAffinity(): X11 shares Termux's task now
                 break;
             case ACTION_PREFERENCES_CHANGED:
                 for (MainActivity a : MainActivity.getInstances()) {

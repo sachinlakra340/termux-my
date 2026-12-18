@@ -20,7 +20,10 @@ public final class TermuxX11Launcher {
     public static void openX11Window(Context context) {
         try {
             Intent intent = new Intent(context, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+            intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+            // Started from a non-Activity context (e.g. service)? Then a task flag is mandatory.
+            if (!(context instanceof android.app.Activity))
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);
         } catch (Exception e) {
             Logger.logStackTraceWithMessage(LOG_TAG, "Failed to open X11 window", e);
