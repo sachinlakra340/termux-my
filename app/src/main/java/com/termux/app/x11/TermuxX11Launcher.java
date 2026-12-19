@@ -17,7 +17,17 @@ public final class TermuxX11Launcher {
 
     private TermuxX11Launcher() {}
 
+    /** Opens X11 inside the Termux screen when possible, otherwise as a standalone window. */
     public static void openX11Window(Context context) {
+        if (context instanceof com.termux.app.TermuxActivity) {
+            ((com.termux.app.TermuxActivity) context).showX11();
+            return;
+        }
+        openStandalone(context);
+    }
+
+    /** Fallback: X11 as its own Activity window. */
+    public static void openStandalone(Context context) {
         try {
             Intent intent = new Intent(context, MainActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);

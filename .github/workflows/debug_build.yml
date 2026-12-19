@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+      - x11-embedded
       - 'github-releases/**'
   pull_request:
     branches:

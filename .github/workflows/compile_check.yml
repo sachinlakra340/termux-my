@@ -1,0 +1,25 @@
+name: Compile check
+
+# Fast Java-only check (no native X server build), about 5 minutes. Runs on every branch push.
+on:
+  push:
+    branches-ignore:
+      - 'github-releases/**'
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@v6
+
+      - name: Setup java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Compile Java sources
+        env:
+          PACKAGE_VARIANT: apt-android-7
+        run: ./gradlew :app:compileDebugJavaWithJavac --stacktrace

@@ -29,6 +29,8 @@ import android.widget.Toast;
 import com.termux.R;
 import com.termux.app.api.file.FileReceiverActivity;
 import com.termux.app.terminal.TermuxActivityRootView;
+import com.termux.app.x11.TermuxX11Launcher;
+import com.termux.app.x11.X11Embedder;
 import com.termux.app.terminal.TermuxTerminalSessionActivityClient;
 import com.termux.app.terminal.io.TermuxTerminalExtraKeys;
 import com.termux.shared.activities.ReportActivity;
@@ -227,6 +229,9 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         setMargins();
 
         mTermuxActivityRootView = findViewById(R.id.activity_termux_root_view);
+
+        mX11Embedder = new X11Embedder(this, findViewById(R.id.x11_container));
+        findViewById(R.id.x11_session_row).setOnClickListener(v -> showX11());
         mTermuxActivityRootView.setActivity(this);
         mTermuxActivityBottomSpaceView = findViewById(R.id.activity_termux_bottom_space_view);
         mTermuxActivityRootView.setOnApplyWindowInsetsListener(new TermuxActivityRootView.WindowInsetsListener());
@@ -279,6 +284,51 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
         TermuxUtils.sendTermuxOpenedBroadcast(this);
     }
 
+    // Embedded Termux:X11 window (shown in place of the terminal, like another session)
+    private X11Embedder mX11Embedder;
+    private boolean mX11ToolbarWasVisible;
+
+    /** Shows X11 in the terminal area; falls back to the standalone X11 screen if embedding is not possible. */
+    public void showX11() {
+        if (mX11Embedder == null) return;
+        if (!mX11Embedder.isShown()) {
+            ViewPager toolbar = getTerminalToolbarViewPager();
+            mX11ToolbarWasVisible = toolbar.getVisibility() == View.VISIBLE;
+            if (!mX11Embedder.show()) {
+                TermuxX11Launcher.openStandalone(this);
+                getDrawer().closeDrawers();
+                return;
+            }
+            toolbar.setVisibility(View.GONE);
+        }
+        findViewById(R.id.x11_session_row).setActivated(true);
+        getDrawer().closeDrawers();
+    }
+
+    /** Back to the terminal (called when a terminal session is selected). */
+    public void hideX11() {
+        if (mX11Embedder == null || !mX11Embedder.isShown()) return;
+        mX11Embedder.hide();
+        onX11Hidden();
+    }
+
+    /** The X11 window closed itself (server stopped or Exit). */
+    public void onX11Closed() {
+        onX11Hidden();
+    }
+
+    private void onX11Hidden() {
+        findViewById(R.id.x11_session_row).setActivated(false);
+        if (mX11ToolbarWasVisible)
+            getTerminalToolbarViewPager().setVisibility(View.VISIBLE);
+        TerminalView tv = getTerminalView();
+        if (tv != null) tv.requestFocus();
+    }
+
+    public boolean isX11Shown() {
+        return mX11Embedder != null && mX11Embedder.isShown();
+    }
+
     @Override
     public void onStart() {
         super.onStart();
@@ -305,6 +355,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     public void onResume() {
         super.onResume();
 
+        if (mX11Embedder != null) mX11Embedder.onHostResume();
+
         Logger.logVerbose(LOG_TAG, "onResume");
 
         if (mIsInvalidState) return;
@@ -323,8 +375,16 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     }
 
     @Override
+    protected void onPause() {
+        if (mX11Embedder != null) mX11Embedder.onHostPause(isFinishing());
+        super.onPause();
+    }
+
+    @Override
     protected void onStop() {
         super.onStop();
+
+        if (mX11Embedder != null) mX11Embedder.onHostStop();
 
         Logger.logDebug(LOG_TAG, "onStop");
 
@@ -347,6 +407,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     @Override
     public void onDestroy() {
         super.onDestroy();
+
+        if (mX11Embedder != null) mX11Embedder.onHostDestroy(isFinishing());
 
         Logger.logDebug(LOG_TAG, "onDestroy");
 
@@ -584,8 +646,7 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
 
     private void setToggleKeyboardView() {
         findViewById(R.id.open_x11_button).setOnClickListener(v -> {
-            com.termux.app.x11.TermuxX11Launcher.openX11Window(this);
-            getDrawer().closeDrawers();
+            showX11();
         });
 
         findViewById(R.id.toggle_keyboard_button).setOnClickListener(v -> {
@@ -608,6 +669,8 @@ public final class TermuxActivity extends AppCompatActivity implements ServiceCo
     public void onBackPressed() {
         if (getDrawer().isDrawerOpen(Gravity.LEFT)) {
             getDrawer().closeDrawers();
+        } else if (isX11Shown()) {
+            hideX11(); // Back leaves the X11 window and shows the terminal again
         } else {
             finishActivityIfNotFinishing();
         }

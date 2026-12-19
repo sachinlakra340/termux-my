@@ -403,7 +403,7 @@ public class MainActivity extends AppCompatActivity {
         initStylusAuxButtons();
         initMouseAuxButtons();
 
-        if (SDK_INT >= VERSION_CODES.TIRAMISU
+        if (!isEmbedded() && SDK_INT >= VERSION_CODES.TIRAMISU
                 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PERMISSION_GRANTED
                 && !shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS)) {
             requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, 0);
@@ -1093,6 +1093,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void applyImmersiveMode() {
+        if (isEmbedded())
+            return;
         boolean isFullscreen = prefs.fullscreen.get();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -1161,7 +1163,14 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    /** True when this window lives inside another app screen (Termux) instead of being a full Activity window. */
+    protected boolean isEmbedded() {
+        return false;
+    }
+
     void applyWindowSettings() {
+        if (isEmbedded())
+            return; // fullscreen/orientation/cutout belong to the host screen
         Window window = getWindow();
         boolean fullscreen = prefs.fullscreen.get();
         boolean hideCutout = prefs.hideCutout.get();

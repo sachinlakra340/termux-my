@@ -33,6 +33,14 @@
                 android:scrollbars="vertical"
                 tools:ignore="UnusedAttribute" />
 
+            <FrameLayout
+                android:id="@+id/x11_container"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/black"
+                android:clickable="true"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:id="@+id/left_drawer"
                 android:layout_width="240dp"
@@ -75,6 +83,33 @@
                     android:layout_weight="1"
                     android:choiceMode="singleChoice"
                     android:longClickable="true" />
+
+                <LinearLayout
+                    android:id="@+id/x11_session_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="?android:attr/listPreferredItemHeight"
+                    android:background="@drawable/session_background_selected"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="6dip"
+                    android:paddingEnd="6dip">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_x11"
+                        android:importantForAccessibility="no"
+                        app:tint="?attr/termuxActivityDrawerImageTint" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/x11_session_title"
+                        android:textSize="14sp" />
+                </LinearLayout>
 
                 <LinearLayout
                     style="?android:attr/buttonBarStyle"
