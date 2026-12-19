@@ -1,7 +1,7 @@
 <!DOCTYPE resources [
     <!ENTITY TERMUX_PACKAGE_NAME "com.termux">
     <!ENTITY TERMUX_APP_NAME "Termux">
-    <!ENTITY TERMUX_X11_APP_NAME "Termux:X11">
+    <!ENTITY TERMUX_X11_APP_NAME "Termux">
     ]>
 <resources>
     <string name="lorie_app_name">&TERMUX_X11_APP_NAME;</string>
@@ -24,6 +24,7 @@ E.g. <b>META</b> for <i>META key</i>, \n
 <b>ZOOM_OUT</b> for <i>zoom out key</i>, \n
 <b>ZOOM_RESET</b> for <i>zoom reset key</i>, \n
 <b>EXIT</b> for <i>application exit key</i>.</string>
+    <string name="lorie_notification_title">X11 desktop</string>
     <string name="lorie_notification_content_text">Pull down to show options</string>
     <string name="lorie_notification_open_preferences">Preferences</string>
     <string name="lorie_notification_exit">Exit</string>

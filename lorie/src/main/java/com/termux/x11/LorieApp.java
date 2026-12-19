@@ -88,8 +88,8 @@ public class LorieApp extends Application {
 
         // The parts of the notification that don't depend on preferences, built once and reused as a template.
         baseNotification = new NotificationCompat.Builder(this, channelId)
-                .setContentTitle("Termux:X11")
-                .setSmallIcon(R.drawable.ic_x11_icon)
+                .setContentTitle(getString(R.string.lorie_notification_title))
+                .setSmallIcon(R.drawable.lorie_ic_notification)
                 .setContentText(getResources().getText(R.string.lorie_notification_content_text))
                 .setOngoing(true)
                 .setPriority(Notification.PRIORITY_MAX)
